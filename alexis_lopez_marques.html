@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Alexis Lopez Marques — Responsable Numérique & IA, Formation, Médiation tous publics">
+<title>Alexis Lopez Marques</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:   #09090F;
+  --c1:   #111119;
+  --c2:   #18181F;
+  --b:    rgba(255,255,255,.07);
+  --b2:   rgba(255,255,255,.13);
+  --t:    #ECEEF8;
+  --t2:   rgba(236,238,248,.62);
+  --t3:   rgba(236,238,248,.35);
+  --t4:   rgba(236,238,248,.18);
+  --blue: #4F8EF7;
+  --vio:  #9B72F8;
+  --grn:  #0FCE8C;
+}
+
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--t);
+  font-family:'Inter',sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* mesh bg */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 55% 45% at 85% -5%, rgba(79,142,247,.1) 0%,transparent 65%),
+    radial-gradient(ellipse 45% 45% at 0% 100%, rgba(155,114,248,.08) 0%,transparent 65%);
+}
+
+/* ── LAYOUT ── */
+.page{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:64px 28px 96px}
+
+/* ── HERO ── */
+.hero{margin-bottom:0}
+
+.hero-pre{
+  font-size:12px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--t4);
+  margin-bottom:14px;
+}
+
+h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(38px,8vw,58px);
+  font-weight:800;line-height:1.02;
+  letter-spacing:-.03em;
+  margin-bottom:18px;
+}
+.g{
+  background:linear-gradient(115deg,var(--blue) 20%,var(--vio) 80%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.hero-desc{
+  font-size:17px;color:var(--t2);
+  line-height:1.7;margin-bottom:30px;max-width:520px;
+}
+.hero-desc strong{color:var(--t);font-weight:600}
+
+/* boutons */
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;border-radius:11px;
+  font-size:15px;font-weight:600;text-decoration:none;
+  transition:all .16s;cursor:pointer;border:none;
+}
+.btn-p{
+  background:linear-gradient(120deg,var(--blue),var(--vio));
+  color:#fff;box-shadow:0 4px 24px rgba(79,142,247,.3);
+}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(79,142,247,.4)}
+.btn-s{
+  background:var(--c1);border:1px solid var(--b2);
+  color:var(--t2);
+}
+.btn-s:hover{border-color:var(--blue);color:var(--blue);background:rgba(79,142,247,.05)}
+
+/* contacts */
+.contacts{display:flex;flex-direction:column;gap:9px}
+.clink{
+  display:flex;align-items:center;gap:13px;
+  text-decoration:none;color:var(--t3);
+  font-size:14px;transition:color .13s;
+}
+.clink:hover{color:var(--t2)}
+.cico{
+  width:34px;height:34px;border-radius:9px;
+  background:var(--c2);border:1px solid var(--b);
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;flex-shrink:0;
+}
+
+/* ── SÉPARATEUR ── */
+.sep{
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--b2) 30%,var(--b2) 70%,transparent);
+  margin:44px 0;
+}
+
+/* ── SECTION ── */
+.sec{margin-bottom:0}
+.sec-title{
+  font-size:11px;font-weight:700;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--t4);
+  margin-bottom:20px;display:flex;align-items:center;gap:10px;
+}
+.sec-title::after{content:'';flex:1;height:1px;background:var(--b)}
+
+/* ── STATS ── */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:440px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{
+  background:var(--c1);border:1px solid var(--b);
+  border-radius:14px;padding:18px 16px;
+  transition:border-color .14s,transform .14s;
+  cursor:default;
+}
+.stat:hover{border-color:var(--b2);transform:translateY(-2px)}
+.stat-n{
+  font-family:'Syne',sans-serif;font-size:28px;font-weight:800;
+  line-height:1;margin-bottom:7px;
+  background:linear-gradient(120deg,var(--blue),var(--vio));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-l{font-size:12px;color:var(--t3);line-height:1.45}
+
+/* ── XP ── */
+.xps{display:flex;flex-direction:column;gap:12px}
+.xp{
+  background:var(--c1);border:1px solid var(--b);
+  border-radius:14px;padding:22px 22px 22px 26px;
+  position:relative;overflow:hidden;
+  transition:border-color .14s,transform .14s;
+}
+.xp:hover{border-color:var(--b2);transform:translateX(2px)}
+.xp::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--blue),var(--vio));
+}
+.xp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:3px;flex-wrap:wrap}
+.xp-role{font-size:16px;font-weight:700;color:var(--t)}
+.xp-badge{
+  font-size:12px;color:var(--blue);
+  background:rgba(79,142,247,.1);border:1px solid rgba(79,142,247,.2);
+  padding:3px 10px;border-radius:99px;white-space:nowrap;flex-shrink:0;
+}
+.xp-org{font-size:13px;color:var(--t4);margin-bottom:14px}
+.xp-li{list-style:none;display:flex;flex-direction:column;gap:7px}
+.xp-li li{
+  font-size:14px;color:var(--t2);
+  line-height:1.6;padding-left:16px;position:relative;
+}
+.xp-li li::before{content:'–';position:absolute;left:0;color:var(--vio);font-weight:700}
+
+/* ── SKILLS ── */
+.skills{display:flex;flex-direction:column;gap:14px}
+.sk-row{display:flex;gap:14px;align-items:flex-start}
+.sk-cat{
+  font-size:12px;font-weight:600;color:var(--t4);
+  width:88px;flex-shrink:0;padding-top:6px;
+  letter-spacing:.02em;
+}
+.sk-tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:13px;font-weight:500;padding:5px 13px;border-radius:8px;white-space:nowrap;letter-spacing:.01em}
+.tb{background:rgba(79,142,247,.1); color:#7CB3FF;border:1px solid rgba(79,142,247,.18)}
+.tv{background:rgba(155,114,248,.1);color:#B79DFF;border:1px solid rgba(155,114,248,.18)}
+.tg{background:rgba(15,206,140,.09);color:#3DD9AA;border:1px solid rgba(15,206,140,.18)}
+.tw{background:rgba(255,255,255,.05);color:var(--t2);border:1px solid var(--b2)}
+
+/* ── CONTENUS ── */
+.ccs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:400px){.ccs{grid-template-columns:1fr}}
+.cc{
+  background:var(--c1);border:1px solid var(--b);
+  border-radius:14px;padding:20px;
+  display:flex;align-items:center;gap:14px;
+  transition:border-color .14s,transform .14s;
+  text-decoration:none;
+}
+.cc:hover{border-color:var(--b2);transform:translateY(-2px)}
+.cc-ico{font-size:28px;flex-shrink:0;line-height:1}
+.cc-n{font-size:17px;font-weight:700;color:var(--t);margin-bottom:4px}
+.cc-s{font-size:12px;color:var(--t3);line-height:1.5}
+
+/* ── FORMATION ── */
+.flist{display:flex;flex-direction:column;gap:9px}
+.fi{
+  display:flex;align-items:center;gap:14px;
+  background:var(--c1);border:1px solid var(--b);
+  border-radius:12px;padding:15px 18px;
+  transition:border-color .14s;
+}
+.fi:hover{border-color:var(--b2)}
+.fi-ico{font-size:18px;flex-shrink:0}
+.fi-t{font-size:14px;color:var(--t2);line-height:1.5;flex:1}
+.fi-t strong{color:var(--t);font-weight:600}
+.fi-y{font-size:12px;color:var(--t4);flex-shrink:0;padding-left:12px}
+
+/* ── FOOTER ── */
+footer{
+  position:relative;z-index:1;
+  text-align:center;padding:30px 20px;
+  border-top:1px solid var(--b);
+}
+.ft-n{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--t3);letter-spacing:.04em;margin-bottom:4px}
+.ft-s{font-size:11px;color:var(--t4);letter-spacing:.12em;text-transform:uppercase}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ── COPY TOAST ── */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--c2);border:1px solid var(--b2);
+  color:var(--grn);font-size:13px;font-weight:600;
+  padding:9px 20px;border-radius:10px;
+  opacity:0;transition:all .2s;pointer-events:none;z-index:999;
+  white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:480px){
+  h1{font-size:36px}
+  .ctas{flex-direction:column}
+  .btn{justify-content:center}
+  .sk-row{flex-direction:column;gap:6px}
+  .sk-cat{width:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero reveal">
+    <div class="hero-pre">Portfolio · 2026</div>
+    <h1>Alexis<br><span class="g">Lopez Marques</span></h1>
+    <p class="hero-desc">
+      <strong>Responsable Numérique &amp; IA</strong> — Formation &amp; Médiation tous publics.<br>
+      3 ans en collectivité territoriale, 167+ animations conçues,<br>expert en accompagnement multi-publics et intégration de l'IA.
+    </p>
+    <div class="ctas">
+      <a class="btn btn-p" href="CV_ALM-.pdf" download>⬇&nbsp;Télécharger le CV</a>
+      <a class="btn btn-s" href="https://linkedin.com/in/alexis-lopez-marques" target="_blank">LinkedIn →</a>
+    </div>
+    <div class="contacts">
+      <a class="clink" href="tel:0671794200"><span class="cico">📞</span>06 71 79 42 00</a>
+      <a class="clink" href="mailto:Alexis.lopez51@laposte.net" onclick="copyEmail(event)">
+        <span class="cico">✉</span>Alexis.lopez51@laposte.net
+        <span style="font-size:11px;color:var(--t4);margin-left:4px">(cliquer pour copier)</span>
+      </a>
+      <span class="clink"><span class="cico">📍</span>Sainte-Marie-Aux-Mines (68) · Permis B</span>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- STATS -->
+  <div class="sec reveal">
+    <div class="sec-title">En chiffres</div>
+    <div class="stats">
+      <div class="stat"><div class="stat-n">167+</div><div class="stat-l">Animations numériques conçues &amp; animées</div></div>
+      <div class="stat"><div class="stat-n">4 000+</div><div class="stat-l">Visiteurs accueillis aux Labs en 2024</div></div>
+      <div class="stat"><div class="stat-n">+360%</div><div class="stat-l">Participants ateliers vs 2023</div></div>
+      <div class="stat"><div class="stat-n">11+</div><div class="stat-l">Partenariats institutionnels développés</div></div>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- EXPÉRIENCES -->
+  <div class="sec reveal">
+    <div class="sec-title">Expériences</div>
+    <div class="xps">
+
+      <div class="xp">
+        <div class="xp-head">
+          <div class="xp-role">Responsable Numérique Territorial</div>
+          <div class="xp-badge">2023 – 2026 · 3 ans</div>
+        </div>
+        <div class="xp-org">Labs du Val d'Argent · CCVA, Alsace</div>
+        <ul class="xp-li">
+          <li>167+ animations : VR, IA générative, gaming éducatif, EMI, Micro-Folie</li>
+          <li>Ateliers multi-publics : scolaires, seniors, PSH, adultes en insertion</li>
+          <li>11+ partenariats institutionnels — EHPAD, cité scolaire, tiers-lieu</li>
+          <li>Communication numérique, gestion de parc matériel, pilotage budgétaire</li>
+        </ul>
+      </div>
+
+      <div class="xp">
+        <div class="xp-head">
+          <div class="xp-role">Assistant Utilisateurs</div>
+          <div class="xp-badge">2022 – 2023 · 11 mois</div>
+        </div>
+        <div class="xp-org">JVS-Mairistem · Saint-Martin-sur-le-pré</div>
+        <ul class="xp-li">
+          <li>Support et formation sur logiciels métier pour collectivités locales</li>
+          <li>Résolution d'incidents, accompagnement utilisateurs</li>
+        </ul>
+      </div>
+
+      <div class="xp">
+        <div class="xp-head">
+          <div class="xp-role">Stages professionnels</div>
+          <div class="xp-badge">2018 – 2022</div>
+        </div>
+        <div class="xp-org">GRETA · Conseil Départemental · Centre Hospitalier · TI Automotive</div>
+        <ul class="xp-li">
+          <li>Formateur numérique — GRETA &amp; AEFTI Châlons-en-Champagne (2×2 sem.)</li>
+          <li>Technicien réseau, support informatique, technicien SI</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- COMPÉTENCES -->
+  <div class="sec reveal">
+    <div class="sec-title">Compétences</div>
+    <div class="skills">
+      <div class="sk-row">
+        <div class="sk-cat">Médiation</div>
+        <div class="sk-tags">
+          <span class="tag tb">Médiation numérique</span>
+          <span class="tag tb">Multi-publics</span>
+          <span class="tag tb">Micro-Folie</span>
+          <span class="tag tb">Réalité virtuelle</span>
+          <span class="tag tb">EMI</span>
+          <span class="tag tb">Cybersécurité</span>
+        </div>
+      </div>
+      <div class="sk-row">
+        <div class="sk-cat">IA</div>
+        <div class="sk-tags">
+          <span class="tag tv">ChatGPT</span>
+          <span class="tag tv">Claude</span>
+          <span class="tag tv">Copilot</span>
+          <span class="tag tv">Midjourney</span>
+          <span class="tag tv">IA générative</span>
+          <span class="tag tv">Veille techno</span>
+        </div>
+      </div>
+      <div class="sk-row">
+        <div class="sk-cat">Création</div>
+        <div class="sk-tags">
+          <span class="tag tg">Canva</span>
+          <span class="tag tg">Photoshop</span>
+          <span class="tag tg">Premiere Pro</span>
+          <span class="tag tg">Vegas Pro</span>
+          <span class="tag tg">OBS Studio</span>
+        </div>
+      </div>
+      <div class="sk-row">
+        <div class="sk-cat">Gestion</div>
+        <div class="sk-tags">
+          <span class="tag tw">Pilotage de projet</span>
+          <span class="tag tw">Partenariats</span>
+          <span class="tag tw">Notion</span>
+          <span class="tag tw">Office 365</span>
+          <span class="tag tw">Reporting</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- CONTENUS -->
+  <div class="sec reveal">
+    <div class="sec-title">Création de contenus</div>
+    <div class="ccs">
+      <div class="cc">
+        <div class="cc-ico">▶️</div>
+        <div>
+          <div class="cc-n">13 700 abonnés</div>
+          <div class="cc-s">YouTube · Gaming &amp; Numérique<br>1 million+ de vues cumulées</div>
+        </div>
+      </div>
+      <div class="cc">
+        <div class="cc-ico">🎵</div>
+        <div>
+          <div class="cc-n">10 400 abonnés</div>
+          <div class="cc-s">TikTok · Gaming &amp; Numérique</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep"></div>
+
+  <!-- FORMATION -->
+  <div class="sec reveal">
+    <div class="sec-title">Formation</div>
+    <div class="flist">
+      <div class="fi">
+        <span class="fi-ico">🎓</span>
+        <span class="fi-t"><strong>BTS SIO option SISR</strong> — Réseaux &amp; Infrastructures · Lycée Franklin Roosevelt, Reims</span>
+        <span class="fi-y">2020</span>
+      </div>
+      <div class="fi">
+        <span class="fi-ico">🎓</span>
+        <span class="fi-t"><strong>Bac Pro SEN Audiovisuel</strong> — Systèmes Électroniques Numériques · Lycée Georges Brière, Reims</span>
+        <span class="fi-y">2018</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="ft-n">Alexis Lopez Marques</div>
+  <div class="ft-s">Responsable Numérique &amp; IA · 2026</div>
+</footer>
+
+<div class="toast" id="toast">✓ Email copié dans le presse-papier</div>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver(els => {
+  els.forEach(el => { if(el.isIntersecting) el.target.classList.add('in') })
+}, {threshold:.12})
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el))
+
+// Copy email
+function copyEmail(e){
+  e.preventDefault()
+  navigator.clipboard.writeText('Alexis.lopez51@laposte.net').then(()=>{
+    const t = document.getElementById('toast')
+    t.classList.add('show')
+    clearTimeout(t._t)
+    t._t = setTimeout(()=>t.classList.remove('show'),2000)
+  })
+}
+</script>
+</body>
+</html>
